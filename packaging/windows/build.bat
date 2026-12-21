@@ -7,7 +7,7 @@ python -m pip install uv==0.8.17 || goto :fail
 uv export --frozen --no-hashes --no-emit-project --extra desktop --extra ultron-desktop --extra browser -o build\requirements.txt || goto :fail
 uv pip install -r build\requirements.txt pyinstaller==6.11.1 sherpa-onnx==1.12.40 || goto :fail
 pushd frontend
-call npm ci || goto :fail
+call npx -y npm@11.19.0 ci || goto :fail
 call npm run build || goto :fail
 popd
 if exist build\src rmdir /s /q build\src
